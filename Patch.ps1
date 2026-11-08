@@ -42,17 +42,17 @@ function Install-Runtime {
 try {
     if ($Restore -and $Check) { throw 'Use either -Restore or -Check, not both.' }
     $Target = [IO.Path]::GetFullPath($Target)
-    $backup = $Target + '.browser-original-3.7.1.bak'
+    $backup = $Target + '.browser-original-3.7.2.bak'
     $config = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'patches\compatibility.json') -Raw | ConvertFrom-Json
     $script:runtimeDirectory = Join-Path $env:PROGRAMDATA ('MaschineMikroBrowser\' + $config.version)
     [byte[]]$bytes = [IO.File]::ReadAllBytes($Target)
     $currentBytes = $bytes
     $hash = Get-Hash $bytes
     if ($Check) {
-        if ($hash -eq $config.original_sha256) { Write-Host 'Supported original Maschine 3.7.1: ready to install.' -ForegroundColor Green }
+        if ($hash -eq $config.original_sha256) { Write-Host 'Supported original Maschine 3.7.2: ready to install.' -ForegroundColor Green }
         elseif ($hash -eq $config.patched_sha256) { Test-Runtime $true; Write-Host 'All Mikro browser patches are installed.' -ForegroundColor Green }
-        elseif ($hash -in $config.previous_sha256) { Write-Host 'Supported previous patch: ready to upgrade to 0.4.0.' -ForegroundColor Green }
-        else { throw 'Unsupported or modified EXE. This release supports one verified Maschine 3.7.1 x64 build.' }
+        elseif ($hash -in $config.previous_sha256) { Write-Host 'Supported previous patch: ready to upgrade to 0.4.1.' -ForegroundColor Green }
+        else { throw 'Unsupported or modified EXE. This release supports one verified Maschine 3.7.2 x64 build.' }
         exit 0
     }
     $running = @(Get-Process -ErrorAction SilentlyContinue | Where-Object {

@@ -1,6 +1,6 @@
 # Maschine Mikro MK3 browser improvements
 
-A Windows patch for **Maschine 3.7.1 x64 + Maschine Mikro MK3**.
+A Windows patch for **Maschine 3.7.2 x64 + Maschine Mikro MK3**.
 
 Pick an instrument, narrow it down with tags, load a preset, then get straight into its plug-ins and settings. All from the Mikro. Swap a sample without losing your FX, add another effect, or move between Sound, Group and Master with the encoder.
 
@@ -81,7 +81,7 @@ For an unnamed project, Save may open a Windows filename dialog. Use the compute
 ## Requirements
 
 - Windows with PowerShell 5.1 or newer.
-- The supported Maschine 3.7.1 x64 build running standalone, and a Maschine Mikro MK3.
+- The supported Maschine 3.7.2 x64 build running standalone, and a Maschine Mikro MK3.
 - Administrator access for installation and restore.
 
 ## Installation
@@ -91,7 +91,7 @@ For an unnamed project, Save may open a Windows filename dialog. Use the compute
 3. Double-click **Install.cmd** and approve Windows administrator access.
 4. Wait for **All Mikro browser patches installed**, then reopen Maschine.
 
-The package includes the compiled DLL. The installer copies the Lua files and DLL to `%PROGRAMDATA%\MaschineMikroBrowser\0.4.0` and patches the EXE. Once installation succeeds, you can move or remove the downloaded repository.
+The package includes the compiled DLL. The installer copies the Lua files and DLL to `%PROGRAMDATA%\MaschineMikroBrowser\0.4.1` and patches the EXE. Once installation succeeds, you can move or remove the downloaded repository.
 
 Run **Check.cmd** to verify the EXE and installed runtime files. Running **Install.cmd** again restores the release's runtime files. **Restore.cmd** puts back the original EXE; keep its backup beside `Maschine 3.exe`.
 
@@ -105,9 +105,11 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Patch.ps1 -Target 'D:\
 
 ### Compatibility and backup
 
-The installer checks file hashes against `patches/compatibility.json`. It supports the verified original Maschine 3.7.1 build and upgrades from the listed previous patches using a matching original backup. Each Maschine build needs its own compatibility check.
+The current release targets the latest verified Maschine build. For Maschine 3.7.1, use [release 0.4.0](https://github.com/ybelonozhkin/maschine-mikro-browser/releases/tag/v0.4.0). Check compatibility here before installing after an NI update.
 
-The original is saved as `Maschine 3.exe.browser-original-3.7.1.bak`. The installer reuses a matching backup. Restore.cmd restores that original; the versioned runtime folder remains available for reinstalling. A Maschine update may overwrite the patch.
+The installer checks file hashes against `patches/compatibility.json`. It supports the verified original Maschine 3.7.2 build. Each Maschine build needs its own compatibility check.
+
+The original is saved as `Maschine 3.exe.browser-original-3.7.2.bak`. The installer reuses a matching backup. Restore.cmd restores that original; the versioned runtime folder remains available for reinstalling. A Maschine update may overwrite the patch.
 
 ## How it works
 
@@ -115,7 +117,7 @@ The installer updates the controller's Lua scripts stored inside `Maschine 3.exe
 
 The modified EXE no longer passes verification of Native Instruments’ digital signature. Restoring the original EXE restores its signature.
 
-The DLL uses NI's own interface code to open Types and Characters on the computer. It runs those calls on Maschine's interface thread and checks the code and browser objects it uses. The bridge is built for the supported Maschine 3.7.1 build.
+The DLL uses NI's own interface code to open Types and Characters on the computer. It runs those calls on Maschine's interface thread and checks the code and browser objects it uses. The bridge is built for the supported Maschine 3.7.2 build.
 
 Logs are stored in `%LOCALAPPDATA%\MaschineMikroBrowser`. This is an unofficial community patch.
 
@@ -139,4 +141,4 @@ The bridge and our scripts use the project's [MIT license](LICENSE). MinHook and
 
 ### Verification
 
-Controller navigation was tested with a Mikro MK3 on Maschine 3.7.1 standalone. The release package was installed and checked in Maschine. Installer tests cover installation, file checks, reinstalling, runtime repair, restore, upgrades and rejected files. Lua tests check syntax and control routing. Native test hosts check GUI message delivery and the expansion adapter using mock browser objects. See [tests/README.md](tests/README.md) to run the checks.
+Controller navigation was tested with a Mikro MK3 on Maschine 3.7.1 standalone. The 3.7.2 package passes installation checks and starts in Maschine; controller verification is pending. Installer tests cover installation, file checks, reinstalling, runtime repair, restore, upgrades and rejected files. Lua tests check syntax and control routing. Native test hosts check GUI message delivery and the expansion adapter using mock browser objects. See [tests/README.md](tests/README.md) to run the checks.

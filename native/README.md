@@ -2,7 +2,7 @@
 
 The Lua loader loads the packaged x64 DLL into Maschine and submits Types/Characters expansion requests. The DLL posts a private window message to the unique visible unowned captioned window in its own process. A WH_GETMESSAGE hook handles and consumes that message on the window's GUI thread.
 
-For the verified Maschine 3.7.1 build, MinHook observes BrowserWidget's timer and scalar deleting destructor. The timer captures the GUI-owned object; destruction removes it. A request requires a unique recently observed owner, the expected vtables, column and caption. Function fingerprints are checked before installing the hooks. The native caption callback performs the complete transition, including dependent subtype layout. AttributesTagView+0x4c8 is the collapsed flag: 1 closed, 0 open. An already expanded section stays open.
+For the verified Maschine 3.7.2 build, MinHook observes BrowserWidget's timer and scalar deleting destructor. The timer captures the GUI-owned object; destruction removes it. A request requires a unique recently observed owner, the expected vtables, column and caption. Function fingerprints are checked before installing the hooks. The native caption callback performs the complete transition, including dependent subtype layout. AttributesTagView+0x4c8 is the collapsed flag: 1 closed, 0 open. An already expanded section stays open.
 
 The DLL remains loaded until process exit. Requests without a valid unique owner are skipped. Other Maschine versions and hosted or multiple-window configurations need separate validation. Logs are written to the user's LocalAppData directory.
 

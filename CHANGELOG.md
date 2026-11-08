@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.4.1] - 2026-11-08
+
+### Changed
+
+- Support Maschine 3.7.2 x64 with updated Lua resource locations and native tag-expansion bridge addresses. Use the 0.4.0 release for Maschine 3.7.1.
+
 ## [0.4.0] - 2026-10-14
 
 ### Added
