@@ -141,4 +141,4 @@ The bridge and our scripts use the project's [MIT license](LICENSE). MinHook and
 
 ### Verification
 
-Controller navigation was tested with a Mikro MK3 on Maschine 3.7.1 standalone. The 3.7.2 package passes installation checks and starts in Maschine; controller verification is pending. Installer tests cover installation, file checks, reinstalling, runtime repair, restore, upgrades and rejected files. Lua tests check syntax and control routing. Native test hosts check GUI message delivery and the expansion adapter using mock browser objects. See [tests/README.md](tests/README.md) to run the checks.
+Controller navigation was tested with a Mikro MK3 on Maschine 3.7.2 standalone. The release package was installed and checked in Maschine. Installer tests cover installation, file checks, reinstalling, runtime repair, restore, upgrades and rejected files. Lua tests check syntax and control routing. Native test hosts check GUI message delivery and the expansion adapter using mock browser objects. See [tests/README.md](tests/README.md) to run the checks.
