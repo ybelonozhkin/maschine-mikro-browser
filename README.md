@@ -20,6 +20,7 @@ See the [changelog](CHANGELOG.md) for release history.
 | Browse, tags | Turn encoder | Select a tag and update the software filter |
 | Browse, tags | Encoder click | Confirm the tag and move to the next level; Characters returns to results |
 | Browse, tags | Shift + encoder click | Go back toward Types |
+| Browse, FX results | Encoder click | Replace the plug-in in the selected slot |
 | Browse, FX results | Shift + Lock + encoder click | Append an effect to the selected channel's chain |
 | Browse, Instrument / One-shot / Loop results | Shift + Lock + encoder click | Replace the Sound's source while keeping FX |
 | Plug-in navigation menus | Turn encoder or Left / Right | Choose an item at the current level |
@@ -56,7 +57,9 @@ At the top, choose between Plug-ins and Channel properties. Turn or use the arro
 
 After opening Groove with Variation, Shift-click returns to the Channel properties navigation.
 
-### Loading while keeping FX
+### Loading sounds and FX
+
+To replace an effect, select its slot in Plug-in mode, then find an FX preset in Browse and click the encoder. The preset replaces the plug-in in that slot.
 
 Hold **Shift + Lock**, then press and release the encoder. An FX preset goes at the end of the selected Sound, Group or Master chain. An Instrument, One-shot or Loop replaces the Sound's source and keeps its effects. One-shots and loops load into a Sampler.
 
@@ -141,4 +144,4 @@ The bridge and our scripts use the project's [MIT license](LICENSE). MinHook and
 
 ### Verification
 
-Controller navigation was tested with a Mikro MK3 on Maschine 3.7.2 standalone. The release package was installed and checked in Maschine. Installer tests cover installation, file checks, reinstalling, runtime repair, restore, upgrades and rejected files. Lua tests check syntax and control routing. Native test hosts check GUI message delivery and the expansion adapter using mock browser objects. See [tests/README.md](tests/README.md) to run the checks.
+Controller navigation was tested with a Mikro MK3 on Maschine 3.7.2 standalone. The release package was installed and checked in Maschine. Installer tests cover installation, file checks, reinstalling, runtime repair, restore and rejected files. Lua tests check syntax and control routing. Native test hosts check GUI message delivery and the expansion adapter using mock browser objects. See [tests/README.md](tests/README.md) to run the checks.
