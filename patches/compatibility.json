@@ -35,9 +35,10 @@
     "load-gesture.lua": "dca2a8305fcd570d486360b5c820531a9a05bc18d2953f0262440da5054e0404",
     "maschine-browser-bridge.dll": "25d0541ab10bcfde2d5f6c95d4ff079665ae94791796d3fcff396348e488c32b",
     "plugin-navigation.lua": "5970a11085b99579a668dde6acec1c220250903a2b085663504bee34b5e9887f",
-    "runtime.lua": "9a04970b3518d9d82543be1f6002a8a866a8a04ca59843077619ab13607673f3",
+    "runtime.lua": "ad696c2e09f069084107710859d57aa51f5a726a397342945e4e82b2803f5fc0",
     "tag-navigation.lua": "7c9bae24a5ee455448128ab7176392bfa4e5434ec91c20b5d008d2e8b5f13523",
     "THIRD-PARTY-NOTICES.txt": "4425a78d99ee52de4255981b5ac1cbc8636081d29d76144fafc10541ba715c71",
-    "event-navigation.lua": "e3594cc26bba78c8d04eb3bf37af8ec1fce48ae267888c8a8519f481dbac5af5"
+    "event-navigation.lua": "e3594cc26bba78c8d04eb3bf37af8ec1fce48ae267888c8a8519f481dbac5af5",
+    "live-slicing.lua": "19fb8d959078ece1e2dbd8727a91b93bbf4b7ce2b58fd57939ff7586c625169b"
   }
 }

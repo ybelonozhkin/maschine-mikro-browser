@@ -20,7 +20,7 @@ for directory in ['C:/ProgramData/MaschineMikroBrowser/0.4.1','D:\\Data with spa
     lua.execute(loader)
     assert lua.globals().MaschineMikroBrowserRuntimePath==directory
     seen=lua.globals().seen
-    assert len(seen)==6
+    assert len(seen)==7
     assert seen[1]==directory+'/plugin-navigation.lua'
     assert seen[5]==directory+'/bridge-loader.lua'
 print('PASS runtime hashes, Lua 5.1 syntax and relocated loader paths')
