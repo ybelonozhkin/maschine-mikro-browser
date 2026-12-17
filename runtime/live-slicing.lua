@@ -177,15 +177,15 @@ if not pressed and self.LiveSliceWheelHeld then
 local held=self.LiveSliceWheelHeld;self.LiveSliceWheelHeld=nil
 self.SwitchPressed[id]=false
 local state=self.LiveSlice
-if state and held.Sound==state.Sound and held.Sample==state.Sample and not held.Shift then
-state.Pending=held
+if state and held.State==state and not held.Shift then
+state.Pending=true
 end
 return
 end
 local ok,state=pcall(self.liveSliceSync,self)
 if ok and state then
 self.SwitchPressed[id]=pressed
-if pressed then self.LiveSliceWheelHeld={Sound=state.Sound,Sample=state.Sample,Shift=self:isShiftPressed()} end
+if pressed then self.LiveSliceWheelHeld={State=state,Shift=self:isShiftPressed()} end
 return
 end
 end
@@ -198,8 +198,8 @@ local state,slices=self:liveSliceSync()
 if not state then return end
 if state.NoticeTicks then state.NoticeTicks=state.NoticeTicks-1;if state.NoticeTicks<=0 then state.NoticeTicks=nil;state.Notice=nil end end
 if state.Pending then
-local pending=state.Pending;state.Pending=nil
-if pending.Sound==state.Sound and pending.Sample==state.Sample and slices:getNumSlices()>0 then
+state.Pending=nil
+if slices:getNumSlices()>0 then
 -- Consume before invoking NI: applying may synchronously change pages or zones.
 SamplingHelper.applySlicing()
 Log("apply to focused Sound")

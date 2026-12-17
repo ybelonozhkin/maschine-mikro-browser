@@ -3,7 +3,7 @@
   "maschine_version": "3.7.3",
   "controller": "Maschine Mikro MK3",
   "original_sha256": "f2a7b88228bada8afab1bf84f82732e1afcc2dcc94d08e81d9f91aba5796831c",
-  "patched_sha256": "c5ba04270c4bb712374119ebc0974ad260b52daccb7db45b8637fc625bd72ebf",
+  "patched_sha256": "f452fe7a3e67655b54c2a233f0a26c1ab35950c4678293a4e513d8a8cb4f2dbe",
   "file_bytes": 239416816,
   "resources": {
     "browser": {
@@ -27,8 +27,10 @@
       "code_bytes": 1544
     }
   },
-  "version": "0.4.2",
-  "previous_sha256": [],
+  "version": "0.5.0",
+  "previous_sha256": [
+    "c5ba04270c4bb712374119ebc0974ad260b52daccb7db45b8637fc625bd72ebf"
+  ],
   "runtime_files": {
     "bridge-loader.lua": "f7a182a19317c763b70013e1746271b179c0b7d6f0ac4690355145a836ba2069",
     "channel-navigation.lua": "f5d4443728e9cb6ee20aa701d2e447d9f77b123f0c372162047de2dab60c5166",
@@ -40,6 +42,6 @@
     "tag-navigation.lua": "7c9bae24a5ee455448128ab7176392bfa4e5434ec91c20b5d008d2e8b5f13523",
     "THIRD-PARTY-NOTICES.txt": "4425a78d99ee52de4255981b5ac1cbc8636081d29d76144fafc10541ba715c71",
     "event-navigation.lua": "e3594cc26bba78c8d04eb3bf37af8ec1fce48ae267888c8a8519f481dbac5af5",
-    "live-slicing.lua": "19fb8d959078ece1e2dbd8727a91b93bbf4b7ce2b58fd57939ff7586c625169b"
+    "live-slicing.lua": "8b14cf27301d95fc7cc448dd8c49efdc766fcd8165a24c0c237a5ae7428aa836"
   }
 }

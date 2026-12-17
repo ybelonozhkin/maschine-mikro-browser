@@ -70,6 +70,10 @@ shift=true;c:onWheelEvent(0,-1);assert(cuts[2]==5999);shift=false
 c:onSwitchEvent(3,true);c:onControllerTimer();assert(applies==0)
 c:onSwitchEvent(3,false);c:onControllerTimer();c:onControllerTimer();assert(applies==1)
 assert(screen.setBottomRowTextValue=='Slices applied')
+-- A held click from a previous visit cannot apply slices on re-entry.
+c:onSwitchEvent(3,true);tab=false;c:updatePageSync();tab=true;c:updatePageSync()
+c:onSwitchEvent(3,false);c:onControllerTimer();assert(applies==1)
+shift=true;click();shift=false;c:onControllerTimer();assert(applies==1)
 -- Changing the Sound after a click cancels the queued operation.
 click();sound={};c:onControllerTimer();assert(applies==1 and not c.LiveSlice.Pending)
 -- A reentrant native Apply can change the page without leaving a pending action.

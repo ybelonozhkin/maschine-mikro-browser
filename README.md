@@ -1,6 +1,6 @@
 # Maschine Mikro MK3 browser improvements
 
-A Windows patch for **Maschine 3.7.3 x64 + Maschine Mikro MK3**.
+Version **0.5.0** is a Windows patch for **Maschine 3.7.3 x64 standalone + Maschine Mikro MK3**.
 
 Pick an instrument, narrow it down with tags, load a preset, then get straight into its plug-ins and settings. All from the Mikro. Swap a sample without losing your FX, add another effect, or move between Sound, Group and Master with the encoder.
 
@@ -81,6 +81,12 @@ When Maschine asks whether to save changes, the Mikro shows `Save project?` and 
 
 For an unnamed project, Save may open a Windows filename dialog. Use the computer for that step. Missing Library, sample relocation and other message dialogs require the computer.
 
+### Live slicing
+
+Load a sample into a Sound. Open Sampling on the Mikro and select **Slice → Manual** in Maschine. The display shows `LIVE SLICE` and the current pad bank. Press an assigned pad to audition its slice. Tap a free pad during playback to cut at the preview position. If playback has stopped, the first tap on a free pad starts the last slice.
+
+Turn the encoder to move the selected start by 1,000 sample frames per step, or hold Shift for one frame per step. Shift + pad 15 or 16 selects the previous or next bank of 16. Press and release the encoder to apply the slices to the focused Sound. This feature has been tested with a Lua model and still needs hands-on verification on the Mikro.
+
 ## Requirements
 
 - Windows with PowerShell 5.1 or newer.
@@ -89,12 +95,12 @@ For an unnamed project, Save may open a Windows filename dialog. Use the compute
 
 ## Installation
 
-1. Download this repository or clone it. Keep `patches` and `runtime` beside the scripts.
+1. Download **Source code (zip)** from the [0.5.0 release](https://github.com/ybelonozhkin/maschine-mikro-browser/releases/tag/v0.5.0) and extract it. Keep `patches` and `runtime` beside the scripts.
 2. Close Maschine and any DAW hosting Maschine.
 3. Double-click **Install.cmd** and approve Windows administrator access.
 4. Wait for **All Mikro browser patches installed**, then reopen Maschine.
 
-The package includes the compiled DLL. The installer copies the Lua files and DLL to `%PROGRAMDATA%\MaschineMikroBrowser\0.4.2` and patches the EXE. Once installation succeeds, you can move or remove the downloaded repository.
+The package includes the compiled DLL. The installer copies the Lua files and DLL to `%PROGRAMDATA%\MaschineMikroBrowser\0.5.0` and patches the EXE. Once installation succeeds, you can move or remove the downloaded repository.
 
 Run **Check.cmd** to verify the EXE and installed runtime files. Running **Install.cmd** again restores the release's runtime files. **Restore.cmd** puts back the original EXE; keep its backup beside `Maschine 3.exe`.
 
