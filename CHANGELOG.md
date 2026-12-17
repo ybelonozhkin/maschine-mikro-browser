@@ -6,7 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [0.4.2] - 2026-12-17
 
-- Support standalone Maschine 3.7.3 x64. The installer uses the new controller script locations and a separate 3.7.3 backup. The desktop tag bridge uses the 3.7.3 browser functions.
+The 0.4.2 build is available in the `feature/live-slicing` branch. [Download the tested build for Maschine 3.7.3 (ZIP)](https://github.com/ybelonozhkin/maschine-mikro-browser/archive/ef09d5ad9c05e37582dffbd2b2c5d471c60a1c9a.zip).
+
+### Added
+
+- Experimental live slicing on the Mikro MK3. In Sampling → Slice → Manual, press an assigned pad to audition its slice, then tap a free pad during playback to cut at the current position.
+- Turn the encoder to move the selected slice start. Hold Shift while turning for single-frame adjustments. Shift + pad 15 or 16 moves between banks of 16 slices, up to 128 slices. Click and release the encoder to apply the slices.
+
+### Changed
+
+- Support standalone Maschine 3.7.3 x64, including automatic expansion of Types and Characters in the desktop browser. The installer keeps the original EXE in a separate `.browser-original-3.7.3.bak` file for rollback.
 
 ## [0.4.1] - 2026-11-08
 
