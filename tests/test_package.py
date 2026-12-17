@@ -4,7 +4,7 @@ import hashlib,json
 from lupa.lua51 import LuaRuntime
 root=Path(__file__).resolve().parents[1]
 config=json.loads((root/'patches/compatibility.json').read_text())
-assert config['version']=='0.4.1'
+version=config['version']
 for name,expected in config['runtime_files'].items():
     assert hashlib.sha256((root/'runtime'/name).read_bytes()).hexdigest()==expected,name
 lua=LuaRuntime(unpack_returned_tuples=True)
@@ -13,7 +13,11 @@ for folder in ['patches','runtime']:
     for path in (root/folder).glob('*.lua'):
         ok,error=parse(path.read_text(encoding='utf-8-sig'));assert ok,(path.name,error)
 loader=(root/'runtime/runtime.lua').read_text()
-for directory in ['C:/ProgramData/MaschineMikroBrowser/0.4.1','D:\\Data with spaces\\MaschineMikroBrowser\\0.4.1']:
+bootstrap=(root/'patches/runtime-loader.lua').read_text()
+lua.execute('os.getenv=function()return "C:/ProgramData" end; dofile=function(path) bootstrapPath=path end')
+lua.execute(bootstrap)
+assert lua.globals().bootstrapPath==f'C:/ProgramData/MaschineMikroBrowser/{version}/runtime.lua'
+for directory in [f'C:/ProgramData/MaschineMikroBrowser/{version}',f'D:\\Data with spaces\\MaschineMikroBrowser\\{version}']:
     lua.execute('seen={};dofile=function(path)table.insert(seen,path)end')
     lua.globals().source_name='@'+directory+'/runtime.lua'
     lua.execute('debug.getinfo=function()return {source=source_name}end')

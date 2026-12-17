@@ -1,39 +1,40 @@
 {
-  "software": "Maschine 3.7.2 x64",
+  "software": "Maschine 3.7.3 x64",
+  "maschine_version": "3.7.3",
   "controller": "Maschine Mikro MK3",
-  "original_sha256": "03aeb161201a8a75ae342ed558d1f97b57800d129e7ff810cd50238b3943c283",
-  "patched_sha256": "32430af606cd9ddc4afe158e9d694db4441521d506f9d0d1bbaf0da0d5bf3d96",
-  "file_bytes": 237448176,
+  "original_sha256": "f2a7b88228bada8afab1bf84f82732e1afcc2dcc94d08e81d9f91aba5796831c",
+  "patched_sha256": "c5ba04270c4bb712374119ebc0974ad260b52daccb7db45b8637fc625bd72ebf",
+  "file_bytes": 239416816,
   "resources": {
     "browser": {
-      "offset": 104621328,
+      "offset": 106135776,
       "bytes": 3992,
       "code_bytes": 3496
     },
     "controller": {
-      "offset": 104603120,
+      "offset": 106117568,
       "bytes": 17086,
       "code_bytes": 16577
     },
     "plugin": {
-      "offset": 104680144,
+      "offset": 106194592,
       "bytes": 9074,
       "code_bytes": 6073
     },
     "busy": {
-      "offset": 104625328,
+      "offset": 106139776,
       "bytes": 1914,
       "code_bytes": 1544
     }
   },
-  "version": "0.4.1",
+  "version": "0.4.2",
   "previous_sha256": [],
   "runtime_files": {
     "bridge-loader.lua": "f7a182a19317c763b70013e1746271b179c0b7d6f0ac4690355145a836ba2069",
     "channel-navigation.lua": "f5d4443728e9cb6ee20aa701d2e447d9f77b123f0c372162047de2dab60c5166",
     "LICENSE": "4a1e4fd195088553df5c342c703b6e67f4503f4043886a6560c46f1ca253d679",
     "load-gesture.lua": "dca2a8305fcd570d486360b5c820531a9a05bc18d2953f0262440da5054e0404",
-    "maschine-browser-bridge.dll": "25d0541ab10bcfde2d5f6c95d4ff079665ae94791796d3fcff396348e488c32b",
+    "maschine-browser-bridge.dll": "f1812f218d6522945f959d4391eb1ff0213cd20f0eab7f8c5f8981043f2e16df",
     "plugin-navigation.lua": "5970a11085b99579a668dde6acec1c220250903a2b085663504bee34b5e9887f",
     "runtime.lua": "ad696c2e09f069084107710859d57aa51f5a726a397342945e4e82b2803f5fc0",
     "tag-navigation.lua": "7c9bae24a5ee455448128ab7176392bfa4e5434ec91c20b5d008d2e8b5f13523",
