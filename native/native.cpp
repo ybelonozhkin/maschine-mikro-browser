@@ -58,17 +58,20 @@ static bool InstallNativeHooks() {
 #else
     if(nativeReady)return true;
     imageBase=reinterpret_cast<uintptr_t>(GetModuleHandleW(nullptr));
-    if(!Readable(reinterpret_cast<void*>(imageBase+0x0208eff0),sizeof(FingerprintCaption)))return false;
-    if(memcmp(reinterpret_cast<void*>(imageBase+0x0208eff0),FingerprintCaption,sizeof(FingerprintCaption))||
-       memcmp(reinterpret_cast<void*>(imageBase+0x020a34b0),FingerprintTimer,sizeof(FingerprintTimer))||
-       memcmp(reinterpret_cast<void*>(imageBase+0x0208b5c0),FingerprintDestructor,sizeof(FingerprintDestructor))) {
+    void* captionAddress=reinterpret_cast<void*>(imageBase+0x021ac360);
+    void* timer=reinterpret_cast<void*>(imageBase+0x021c0820);
+    void* destructor=reinterpret_cast<void*>(imageBase+0x021a8930);
+    if(!Readable(captionAddress,sizeof(FingerprintCaption))||
+       !Readable(timer,sizeof(FingerprintTimer))||
+       !Readable(destructor,sizeof(FingerprintDestructor))||
+       memcmp(captionAddress,FingerprintCaption,sizeof(FingerprintCaption))||
+       memcmp(timer,FingerprintTimer,sizeof(FingerprintTimer))||
+       memcmp(destructor,FingerprintDestructor,sizeof(FingerprintDestructor))) {
         Log("NATIVE_FINGERPRINT_REJECT");return false;
     }
-    browserVtable=imageBase+0x0c067c58;tagVtable=imageBase+0x0c0639e0;
-    caption=reinterpret_cast<CaptionFn>(imageBase+0x0208eff0);
+    browserVtable=imageBase+0x0c1e2768;tagVtable=imageBase+0x0c1de4f0;
+    caption=reinterpret_cast<CaptionFn>(captionAddress);
     if(MH_Initialize()!=MH_OK){Log("HOOK_LIBRARY_REJECT");return false;}
-    void* timer=reinterpret_cast<void*>(imageBase+0x020a34b0);
-    void* destructor=reinterpret_cast<void*>(imageBase+0x0208b5c0);
     if(MH_CreateHook(timer,OnTimer,reinterpret_cast<void**>(&originalTimer))!=MH_OK||
        MH_CreateHook(destructor,OnDestructor,reinterpret_cast<void**>(&originalDestructor))!=MH_OK) {
         Log("NATIVE_HOOK_CREATE_FAILED");return false;

@@ -4,9 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [0.4.2] - 2026-12-17
-
-The 0.4.2 build is available in the `feature/live-slicing` branch. [Download the tested build for Maschine 3.7.3 (ZIP)](https://github.com/ybelonozhkin/maschine-mikro-browser/archive/ef09d5ad9c05e37582dffbd2b2c5d471c60a1c9a.zip).
+## [0.5.0] - 2026-12-17
 
 ### Added
 

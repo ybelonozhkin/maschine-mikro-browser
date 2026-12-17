@@ -9,7 +9,7 @@ $WorkDirectory=[IO.Path]::GetFullPath($WorkDirectory)
 if(Test-Path -LiteralPath $WorkDirectory){throw 'WorkDirectory must be a new directory.'}
 New-Item -ItemType Directory -Path $WorkDirectory | Out-Null
 $testFile=Join-Path $WorkDirectory 'Maschine-test.exe'
-$backup=$testFile+'.browser-original-3.7.2.bak'
+$backup=$testFile+'.browser-original-'+$config.maschine_version+'.bak'
 # Give child patcher processes an isolated runtime installation directory.
 $env:PROGRAMDATA=Join-Path $WorkDirectory 'ProgramData'
 Copy-Item -LiteralPath $OriginalExe -Destination $testFile
